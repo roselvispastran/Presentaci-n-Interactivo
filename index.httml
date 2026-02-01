@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>La Comunidad Hereditaria – Roselvis Pastran</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --navy:#0a1628; --navy2:#111d3a; --navy3:#162544; --navy4:#1a2d52;
+  --gold:#c9a84c; --gold-light:#e8d48b; --gold-dim:rgba(201,168,76,0.15);
+  --blue:#3b82f6; --blue-dim:rgba(59,130,246,0.12);
+  --green:#10b981; --green-dim:rgba(16,185,129,0.1);
+  --red:#ef4444; --purple:#8b5cf6;
+  --text:#c8d6e5; --text-dim:#6b7f99;
+  --card:rgba(22,37,68,0.75);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;overflow:hidden;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--navy); color:var(--text);
+  height:100%; display:flex; flex-direction:column;
+}
+
+/* PARTICLES */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.particle{position:absolute;border-radius:50%;background:var(--gold);opacity:0;animation:floatP linear infinite;}
+@keyframes floatP{0%{transform:translateY(100vh) scale(0);opacity:0;}10%{opacity:.5;}90%{opacity:.2;}100%{transform:translateY(-80px) scale(1);opacity:0;}}
+
+/* APP */
+#app{position:relative;z-index:1;display:flex;flex-direction:column;height:100%;}
+
+/* TOPBAR */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 28px;flex-shrink:0;
+  background:linear-gradient(180deg,rgba(10,22,40,.97),rgba(10,22,40,.7));
+  border-bottom:1px solid rgba(201,168,76,.1);
+}
+.topbar-left{display:flex;align-items:center;gap:10px;}
+.topbar-left .logo-icon{width:28px;height:28px;}
+.topbar-left .logo-text{font-family:'Playfair Display',serif;font-size:15px;color:var(--gold);font-weight:700;}
+.topbar-right{font-size:12px;color:var(--text-dim);letter-spacing:1.5px;text-transform:uppercase;}
+
+/* VIEWPORT */
+.viewport{flex:1;display:flex;align-items:center;justify-content:center;padding:12px 20px 6px;overflow:hidden;}
+
+/* SLIDE */
+.slide{
+  display:none;flex-direction:column;width:100%;max-width:880px;
+  background:linear-gradient(145deg,var(--navy2),var(--navy3));
+  border:1px solid rgba(201,168,76,.15);border-radius:22px;
+  box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.04);
+  overflow:hidden;max-height:calc(100vh - 120px);
+  animation:slideIn .45s cubic-bezier(.22,1,.36,1) forwards;
+}
+.slide.active{display:flex;}
+@keyframes slideIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* HEADER */
+.s-header{
+  position:relative;overflow:hidden;padding:22px 32px 18px;
+  background:linear-gradient(135deg,rgba(201,168,76,.07),rgba(59,130,246,.05));
+  border-bottom:1px solid rgba(201,168,76,.1);flex-shrink:0;
+}
+.s-header .badge{font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:6px;display:block;}
+.s-header h2{font-family:'Playfair Display',serif;color:#f0e6d0;font-size:clamp(19px,3vw,26px);font-weight:700;}
+.s-header::after{content:'';position:absolute;top:-30px;right:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.1),transparent 70%);}
+
+/* BODY */
+.s-body{padding:22px 30px 26px;flex:1;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;}
+.s-body::-webkit-scrollbar{width:4px;}
+.s-body::-webkit-scrollbar-thumb{background:rgba(201,168,76,.2);border-radius:2px;}
+
+/* ANIM */
+.a{opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .4s ease;}
+.a.v{opacity:1;transform:translateY(0);}
+
+/* ═══ COVER ═══ */
+.cover-wrap{text-align:center;padding:26px 16px 18px;}
+.cover-inst{font-size:11px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-weight:600;line-height:2;}
+.cover-inst .sep{width:40px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:3px auto;}
+.cover-badge{
+  display:inline-block;background:linear-gradient(135deg,rgba(201,168,76,.18),rgba(59,130,246,.1));
+  border:1px solid rgba(201,168,76,.3);border-radius:8px;padding:6px 16px;
+  font-size:11px;color:var(--gold-light);letter-spacing:1px;text-transform:uppercase;margin-top:6px;
+}
+.cover-title{font-family:'Playfair Display',serif;font-size:clamp(22px,4vw,34px);color:#f0e6d0;margin:12px 0 6px;line-height:1.25;}
+.cover-divider{width:60px;height:3px;background:linear-gradient(90deg,var(--gold),var(--blue));margin:0 auto 12px;border-radius:2px;}
+.cover-author{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:8px;}
+.cover-author .label{font-size:10px;color:var(--text-dim);letter-spacing:1.5px;text-transform:uppercase;}
+.cover-author .val{font-size:14px;color:#e8d48b;font-weight:600;}
+.cover-author .val2{font-size:12px;color:var(--text-dim);}
+.cover-nav-tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px;}
+.nav-tag{
+  background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.22);
+  color:var(--gold-light);padding:7px 15px;border-radius:30px;
+  font-size:11.5px;cursor:pointer;transition:all .25s;font-weight:500;
+}
+.nav-tag:hover{background:rgba(201,168,76,.2);border-color:rgba(201,168,76,.45);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.3);}
+
+/* ═══ DEF BOX ═══ */
+.def-box{background:var(--blue-dim);border:1px solid rgba(59,130,246,.22);border-radius:12px;padding:18px 20px 18px 48px;position:relative;margin-bottom:14px;}
+.def-box .qmark{position:absolute;top:14px;left:16px;font-size:24px;color:rgba(59,130,246,.3);line-height:1;}
+.def-box p{font-size:13.5px;line-height:1.75;color:#cbd5e1;}
+.def-box-green{background:var(--green-dim);border-color:rgba(16,185,129,.25);}
+.def-box-green .qmark{color:rgba(16,185,129,.35);}
+.def-box-green p{color:#6ee7b7;}
+
+/* KEYWORDS */
+.kw-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;}
+.kw{
+  background:var(--blue-dim);border:1px solid rgba(59,130,246,.22);
+  padding:5px 13px;border-radius:18px;font-size:12px;color:#7dd3fc;
+  cursor:pointer;transition:all .22s;user-select:none;
+}
+.kw:hover{background:rgba(59,130,246,.22);transform:scale(1.06);}
+.kw.active-kw{background:rgba(59,130,246,.28);border-color:rgba(59,130,246,.5);box-shadow:0 0 10px rgba(59,130,246,.25);}
+
+/* NOTE */
+.note{display:flex;gap:10px;align-items:flex-start;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.22);border-radius:10px;padding:12px 16px;}
+.note .ni{font-size:20px;flex-shrink:0;}
+.note p{font-size:12.5px;color:#fcd34d;line-height:1.6;}
+
+/* QUIZ */
+.quiz-wrap{background:rgba(22,37,68,.55);border:1px solid rgba(201,168,76,.14);border-radius:10px;padding:14px 16px;}
+.quiz-q{font-size:13px;color:var(--gold-light);font-weight:600;margin-bottom:8px;}
+.quiz-opts{display:flex;gap:8px;flex-wrap:wrap;}
+.quiz-opt{
+  background:var(--card);border:1px solid rgba(201,168,76,.18);
+  padding:8px 15px;border-radius:10px;font-size:12px;color:var(--text);
+  cursor:pointer;transition:all .25s;font-family:'DM Sans',sans-serif;
+}
+.quiz-opt:hover:not(:disabled){border-color:rgba(201,168,76,.4);}
+.quiz-opt.correct{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.5);color:#6ee7b7;}
+.quiz-opt.wrong{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.4);color:#fca5a5;}
+.quiz-opt:disabled{cursor:default;}
+.quiz-msg{font-size:12px;margin-top:8px;min-height:18px;font-weight:500;}
+
+/* CARDS */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;}
+.card{
+  background:var(--card);border:1px solid rgba(201,168,76,.12);border-radius:14px;
+  padding:18px 16px;transition:all .3s;cursor:pointer;position:relative;overflow:hidden;
+}
+.card:hover{border-color:rgba(201,168,76,.4);transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.35);}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--blue));opacity:0;transition:.3s;}
+.card:hover::before{opacity:1;}
+.card .ci{font-size:26px;margin-bottom:8px;display:block;}
+.card h3{font-size:13px;color:var(--gold-light);margin-bottom:5px;font-weight:600;}
+.card p{font-size:11.5px;color:var(--text-dim);line-height:1.5;}
+.card .detail{max-height:0;overflow:hidden;transition:max-height .4s ease,opacity .3s;opacity:0;font-size:11.5px;color:#7dd3fc;line-height:1.5;}
+.card.expanded .detail{max-height:100px;opacity:1;margin-top:8px;}
+.card .toggle-hint{font-size:10px;color:var(--text-dim);margin-top:6px;transition:.3s;}
+.card:hover .toggle-hint{color:var(--gold);}
+
+/* TYPE BLOCKS */
+.type-block{
+  display:flex;border-radius:14px;overflow:hidden;border:1px solid rgba(201,168,76,.14);
+  background:var(--navy3);margin-bottom:10px;transition:.3s;cursor:pointer;
+}
+.type-block:hover{border-color:rgba(201,168,76,.38);}
+.type-bar{width:5px;flex-shrink:0;}
+.type-body{padding:16px 20px;flex:1;}
+.type-body h3{font-size:15px;color:var(--gold-light);margin-bottom:5px;font-weight:600;}
+.type-body>.desc{font-size:12.5px;color:var(--text-dim);line-height:1.6;margin-bottom:8px;}
+.type-body .pill{display:inline-block;background:var(--green-dim);border:1px solid rgba(16,185,129,.24);border-radius:7px;padding:5px 11px;font-size:11.5px;color:#6ee7b7;}
+.type-body .pill strong{color:#a7f3d0;}
+.type-body .extra{max-height:0;overflow:hidden;transition:max-height .4s ease,opacity .3s;opacity:0;}
+.type-block.expanded .extra{max-height:120px;opacity:1;margin-top:10px;}
+.extra-content{background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.18);border-radius:8px;padding:10px 14px;font-size:12px;color:#7dd3fc;line-height:1.55;}
+
+/* STEPPER */
+.stepper{display:flex;flex-direction:column;gap:4px;}
+.step-row{display:flex;align-items:flex-start;gap:12px;cursor:pointer;}
+.step-line{display:flex;flex-direction:column;align-items:center;}
+.step-circle{
+  width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:#fff;font-family:'Playfair Display',serif;
+  background:linear-gradient(135deg,var(--gold),#b8924a);box-shadow:0 3px 12px rgba(201,168,76,.3);
+  transition:.3s;flex-shrink:0;
+}
+.step-row:hover .step-circle{transform:scale(1.1);box-shadow:0 5px 18px rgba(201,168,76,.45);}
+.step-conn{width:2px;height:16px;background:linear-gradient(180deg,var(--gold),transparent);}
+.step-card{
+  background:var(--card);border:1px solid rgba(201,168,76,.12);border-radius:10px;
+  padding:10px 14px;flex:1;transition:.3s;
+}
+.step-row:hover .step-card{border-color:rgba(201,168,76,.32);background:rgba(22,37,68,.9);}
+.step-card strong{font-size:12.5px;color:var(--gold-light);display:block;margin-bottom:2px;}
+.step-card span{font-size:11.5px;color:var(--text-dim);line-height:1.5;}
+.step-card .step-extra{max-height:0;overflow:hidden;transition:max-height .35s,opacity .3s;opacity:0;font-size:11px;color:#7dd3fc;line-height:1.5;}
+.step-row.expanded .step-extra{max-height:70px;opacity:1;margin-top:5px;}
+
+/* EXAMPLE */
+.ex-scenario{
+  display:flex;gap:16px;align-items:center;
+  background:linear-gradient(135deg,rgba(139,92,246,.08),rgba(59,130,246,.05));
+  border:1px solid rgba(139,92,246,.2);border-radius:12px;padding:16px 18px;margin-bottom:14px;
+}
+.ex-avatar{width:50px;height:50px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,#7c3aed,#3b82f6);display:flex;align-items:center;justify-content:center;font-size:24px;}
+.ex-scenario p{font-size:13px;color:#c4b5fd;line-height:1.6;}
+.ex-scenario p strong{color:#e9d5ff;}
+.ex-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px;}
+.ex-card{
+  background:var(--card);border:1px solid rgba(201,168,76,.12);border-radius:11px;
+  padding:12px 8px;text-align:center;cursor:pointer;transition:all .3s;
+}
+.ex-card:hover{transform:translateY(-3px);border-color:rgba(201,168,76,.38);box-shadow:0 8px 20px rgba(0,0,0,.3);}
+.ex-card.highlight{border-color:rgba(16,185,129,.35);background:rgba(16,185,129,.08);}
+.ex-card .ei{font-size:20px;margin-bottom:4px;}
+.ex-card .en{font-size:10.5px;color:var(--gold-light);font-weight:600;}
+.ex-card .ev{font-size:14px;color:#fff;font-weight:700;font-family:'Playfair Display',serif;}
+.ex-card.highlight .ev{color:#6ee7b7;}
+
+/* CALC */
+.calc-wrap{background:rgba(22,37,68,.6);border:1px solid rgba(201,168,76,.14);border-radius:10px;padding:14px 16px;}
+.calc-title{font-size:11px;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;font-weight:600;}
+.calc-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.calc-row label{font-size:12px;color:var(--text-dim);width:130px;flex-shrink:0;}
+.calc-row input{
+  background:rgba(22,37,68,.9);border:1px solid rgba(201,168,76,.2);border-radius:6px;
+  padding:5px 10px;color:#fff;font-size:13px;width:110px;outline:none;transition:.2s;font-family:'DM Sans',sans-serif;
+}
+.calc-row input:focus{border-color:rgba(201,168,76,.5);}
+.calc-row .calc-res{font-size:14px;color:#6ee7b7;font-weight:700;font-family:'Playfair Display',serif;}
+
+/* SUMMARY */
+.sum-list{display:flex;flex-direction:column;gap:8px;}
+.sum-item{
+  display:flex;align-items:flex-start;gap:12px;
+  background:var(--card);border:1px solid rgba(16,185,129,.14);border-radius:11px;
+  padding:12px 16px;transition:.3s;cursor:pointer;
+}
+.sum-item:hover{border-color:rgba(16,185,129,.4);background:rgba(22,37,68,.9);}
+.sum-check{width:26px;height:26px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--green),#059669);display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;margin-top:1px;}
+.sum-item p{font-size:12.5px;color:#cbd5e1;line-height:1.5;}
+.sum-item .sum-detail{display:none;font-size:11px;color:#7dd3fc;margin-top:5px;line-height:1.5;}
+.sum-item.expanded .sum-detail{display:block;}
+
+/* CONCLUSIONS */
+.concl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.concl-card{
+  background:var(--card);border:1px solid rgba(201,168,76,.12);border-radius:12px;
+  padding:16px;cursor:pointer;transition:all .3s;
+}
+.concl-card:hover{border-color:rgba(201,168,76,.38);transform:translateY(-2px);}
+.concl-card .cc-num{font-size:22px;font-family:'Playfair Display',serif;color:var(--gold);font-weight:700;margin-bottom:6px;}
+.concl-card .cc-text{font-size:12px;color:var(--text-dim);line-height:1.6;}
+.concl-card .cc-detail{max-height:0;overflow:hidden;transition:max-height .4s,opacity .3s;opacity:0;font-size:11.5px;color:#7dd3fc;line-height:1.55;}
+.concl-card.expanded .cc-detail{max-height:100px;opacity:1;margin-top:8px;}
+
+/* BIBLIOGRAPHY */
+.bib-list{display:flex;flex-direction:column;gap:8px;}
+.bib-item{
+  display:flex;gap:12px;align-items:flex-start;
+  background:var(--card);border:1px solid rgba(201,168,76,.1);border-radius:10px;
+  padding:12px 16px;cursor:pointer;transition:all .25s;
+}
+.bib-item:hover{border-color:rgba(201,168,76,.32);}
+.bib-num{
+  width:26px;height:26px;border-radius:6px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--gold),#b8924a);display:flex;align-items:center;justify-content:center;
+  font-size:13px;color:#fff;font-weight:700;font-family:'Playfair Display',serif;
+}
+.bib-content .bib-title{font-size:12.5px;color:var(--gold-light);font-weight:600;margin-bottom:2px;}
+.bib-content .bib-desc{font-size:11.5px;color:var(--text-dim);line-height:1.5;}
+.bib-content .bib-detail{max-height:0;overflow:hidden;transition:max-height .35s,opacity .3s;opacity:0;font-size:11px;color:#7dd3fc;line-height:1.55;}
+.bib-item.expanded .bib-detail{max-height:80px;opacity:1;margin-top:5px;}
+
+/* NAV */
+.nav-bar{display:flex;align-items:center;justify-content:center;gap:16px;padding:12px 20px 14px;flex-shrink:0;}
+.nav-btn{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(22,37,68,.8);border:1px solid rgba(201,168,76,.22);
+  color:var(--gold-light);padding:8px 20px;border-radius:10px;
+  font-size:13px;cursor:pointer;transition:all .22s;font-weight:500;font-family:'DM Sans',sans-serif;
+}
+.nav-btn:hover:not(:disabled){background:rgba(201,168,76,.15);border-color:rgba(201,168,76,.45);transform:translateY(-1px);}
+.nav-btn:disabled{opacity:.28;cursor:default;}
+.dots{display:flex;gap:7px;align-items:center;}
+.dot{width:9px;height:9px;border-radius:50%;background:rgba(201,168,76,.2);border:none;cursor:pointer;transition:all .3s;padding:0;}
+.dot.active{background:var(--gold);box-shadow:0 0 7px rgba(201,168,76,.4);width:24px;border-radius:5px;}
+.dot:hover:not(.active){background:rgba(201,168,76,.4);}
+
+@media(max-width:600px){
+  .ex-cards{grid-template-columns:repeat(2,1fr);}
+  .concl-grid{grid-template-columns:1fr;}
+  .cards{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+<div id="app">
+
+<div class="topbar">
+  <div class="topbar-left">
+    <svg class="logo-icon" viewBox="0 0 28 28" fill="none">
+      <circle cx="14" cy="14" r="13" stroke="#c9a84c" stroke-width="1.2" fill="none"/>
+      <path d="M14 5 L14 23 M9 10 L14 5 L19 10" stroke="#c9a84c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7 17 L21 17" stroke="#c9a84c" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M9 21 L19 21" stroke="rgba(201,168,76,.4)" stroke-width="1" stroke-linecap="round"/>
+    </svg>
+    <span class="logo-text">Comunidad Hereditaria</span>
+  </div>
+  <div class="topbar-right" id="counter">1 / 10</div>
+</div>
+
+<div class="viewport">
+
+  <!-- ═══ SLIDE 0 — PORTADA ═══ -->
+  <div class="slide active" id="s0">
+    <div class="cover-wrap">
+      <div class="cover-inst a">
+        Universidad Fermín Toro
+        <div class="sep"></div>
+        Vice-Rectorado Académico
+        <div class="sep"></div>
+        Facultad de Ciencias Jurídicas
+      </div>
+      <div class="cover-badge a">Derecho Sucesoral</div>
+      <h1 class="cover-title a">La Comunidad Hereditaria</h1>
+      <div class="cover-divider a"></div>
+      <div class="cover-author a">
+        <span class="label">Autora</span>
+        <span class="val">Roselvis Pastran</span>
+        <span class="val2">C.I: V-27119221</span>
+        <span class="val2" style="margin-top:3px;">Enero del 2026</span>
+      </div>
+      <div class="cover-nav-tags a">
+        <span class="nav-tag" onclick="goTo(1)">📘 Desarrollo Académico</span>
+        <span class="nav-tag" onclick="goTo(2)">📖 Definición</span>
+        <span class="nav-tag" onclick="goTo(3)">📋 Características</span>
+        <span class="nav-tag" onclick="goTo(4)">🔀 Tipos</span>
+        <span class="nav-tag" onclick="goTo(5)">⚖️ Partición</span>
+        <span class="nav-tag" onclick="goTo(6)">📐 Ejemplo</span>
+        <span class="nav-tag" onclick="goTo(7)">📝 Resumen</span>
+        <span class="nav-tag" onclick="goTo(8)">🎓 Conclusiones</span>
+        <span class="nav-tag" onclick="goTo(9)">📚 referencias</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 1 — DESARROLLO ACADÉMICO ═══ -->
+  <div class="slide" id="s1">
+    <div class="s-header">
+      <span class="badge">📘 Desarrollo Académico</span>
+      <h2>Introducción al Tema</h2>
+    </div>
+    <div class="s-body">
+      <div class="def-box a">
+        <span class="qmark">❝</span>
+        <p>El <strong style="color:#7dd3fc">Derecho Sucesoral</strong> es la rama del Derecho Civil que regula la transmisión de derechos y obligaciones de una persona fallecida a sus herederos. Dentro de este campo, la <strong style="color:#7dd3fc">Comunidad Hereditaria</strong> representa una figura fundamental que surge automáticamente al momento de la muerte del causante cuando existen dos o más herederos llamados a la sucesión.</p>
+      </div>
+      <div class="note a">
+        <span class="ni">📌</span>
+        <p>Esta presentación desarrolla académicamente la <strong>definición</strong>, las <strong>características</strong> principales, los <strong>tipos</strong> de comunidad hereditaria y el proceso de <strong>partición</strong>, acompañado de un ejemplo práctico interactivo.</p>
+      </div>
+      <div class="a" style="margin-top:14px;">
+        <p style="font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px;font-weight:600;">Estructura del desarrollo — Haz clic para navegar:</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="nav-tag" onclick="goTo(2)" style="font-size:11px;">1️⃣ Definición</span>
+          <span class="nav-tag" onclick="goTo(3)" style="font-size:11px;">2️⃣ Características</span>
+          <span class="nav-tag" onclick="goTo(4)" style="font-size:11px;">3️⃣ Tipos</span>
+          <span class="nav-tag" onclick="goTo(5)" style="font-size:11px;">4️⃣ Partición</span>
+          <span class="nav-tag" onclick="goTo(6)" style="font-size:11px;">5️⃣ Ejemplo Práctico</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 2 — DEFINICIÓN ═══ -->
+  <div class="slide" id="s2">
+    <div class="s-header">
+      <span class="badge">📖 Tema 1 — Definición</span>
+      <h2>¿Qué es la Comunidad Hereditaria?</h2>
+    </div>
+    <div class="s-body">
+      <div class="def-box a">
+        <span class="qmark">❝</span>
+        <p>Es la <strong style="color:#7dd3fc">agrupación de personas</strong> que, tras el fallecimiento del causante, se convierten en titulares conjuntos de los derechos y obligaciones que pertenecían al difunto. Hasta que se realiza la partición, todos los herederos comparten un mismo <strong style="color:#7dd3fc">patrimonio indiviso</strong>. Esta figura se regula en el Código Civil venezolano dentro de las normas de sucesión.</p>
+      </div>
+      <p style="font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:7px;font-weight:600;">Términos clave — Haz clic para destacar:</p>
+      <div class="kw-row a">
+        <span class="kw" onclick="this.classList.toggle('active-kw')">👤 Causante</span>
+        <span class="kw" onclick="this.classList.toggle('active-kw')">👥 Herederos</span>
+        <span class="kw" onclick="this.classList.toggle('active-kw')">📦 Patrimonio indiviso</span>
+        <span class="kw" onclick="this.classList.toggle('active-kw')">🤝 Comunidad</span>
+        <span class="kw" onclick="this.classList.toggle('active-kw')">⏳ Temporal</span>
+      </div>
+      <div class="note a">
+        <span class="ni">💡</span>
+        <p>Se forma <strong>automáticamente</strong> desde el instante de la muerte del causante y subsiste hasta que se realiza la <strong>partición</strong> de la herencia.</p>
+      </div>
+      <div class="quiz-wrap a" style="margin-top:12px;">
+        <p class="quiz-q">🎯 ¿Cuál es el requisito fundamental para que se forme una comunidad hereditaria?</p>
+        <div class="quiz-opts" id="quizDef">
+          <button class="quiz-opt" onclick="checkQuiz(this,'quizDef',0,true,'msgDef')">Que existan al menos dos herederos</button>
+          <button class="quiz-opt" onclick="checkQuiz(this,'quizDef',1,false,'msgDef')">Que el causante tenga testamento</button>
+          <button class="quiz-opt" onclick="checkQuiz(this,'quizDef',2,false,'msgDef')">Que los herederos sean familiares</button>
+        </div>
+        <p class="quiz-msg" id="msgDef"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 3 — CARACTERÍSTICAS ═══ -->
+  <div class="slide" id="s3">
+    <div class="s-header">
+      <span class="badge">📋 Tema 2 — Características</span>
+      <h2>Características Principales</h2>
+    </div>
+    <div class="s-body">
+      <p style="font-size:11px;color:var(--text-dim);margin-bottom:10px;">👆 Haz clic en cada tarjeta para ver más detalles</p>
+      <div class="cards">
+        <div class="card a" onclick="toggleCard(this)">
+          <span class="ci">⚡</span>
+          <h3>Por incidentes</h3>
+          <p>Se forma automáticamente por el hecho de la muerte.</p>
+          <div class="detail">No requiere ningún acuerdo previo ni acción de los herederos. Es un efecto directo y legal de la muerte del causante según la normativa sucesoral.</div>
+          <div class="toggle-hint">▼ Ver más</div>
+        </div>
+        <div class="card a" onclick="toggleCard(this)">
+          <span class="ci">🔒</span>
+          <h3>Indivisibilidad</h3>
+          <p>El patrimonio permanece unido hasta la partición.</p>
+          <div class="detail">Ningún heredero puede disponer individualmente de bienes específicos mientras exista la comunidad hereditaria sin el consentimiento de los demás.</div>
+          <div class="toggle-hint">▼ Ver más</div>
+        </div>
+        <div class="card a" onclick="toggleCard(this)">
+          <span class="ci">👥</span>
+          <h3>Pluralidad</h3>
+          <p>Requiere al menos dos herederos.</p>
+          <div class="detail">Si el causante deja un solo heredero, este adquiere directamente todo el patrimonio sin que se forme comunidad hereditaria.</div>
+          <div class="toggle-hint">▼ Ver más</div>
+        </div>
+        <div class="card a" onclick="toggleCard(this)">
+          <span class="ci">📜</span>
+          <h3>Objeto</h3>
+          <p>Bienes, derechos y obligaciones transmisibles.</p>
+          <div class="detail">Incluye inmuebles, muebles, cuentas bancarias y también las deudas que dejó pendientes el causante al momento de su muerte.</div>
+          <div class="toggle-hint">▼ Ver más</div>
+        </div>
+      </div>
+      <div class="quiz-wrap a" style="margin-top:14px;">
+        <p class="quiz-q">🎯 ¿Qué sucede si el causante deja un solo heredero?</p>
+        <div class="quiz-opts" id="quizCar">
+          <button class="quiz-opt" onclick="checkQuiz(this,'quizCar',0,false,'msgCar')">Se forma comunidad de todas formas</button>
+          <button class="quiz-opt" onclick="checkQuiz(this,'quizCar',1,true,'msgCar')">No se forma comunidad; hereda todo directamente</button>
+          <button class="quiz-opt" onclick="checkQuiz(this,'quizCar',2,false,'msgCar')">La herencia pasa al Estado</button>
+        </div>
+        <p class="quiz-msg" id="msgCar"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 4 — TIPOS ═══ -->
+  <div class="slide" id="s4">
+    <div class="s-header">
+      <span class="badge">🔀 Tema 3 — Tipos</span>
+      <h2>Tipos de Comunidad Hereditaria</h2>
+    </div>
+    <div class="s-body">
+      <p style="font-size:11px;color:var(--text-dim);margin-bottom:10px;">👆 Haz clic en cada tipo para ver información adicional</p>
+      <div class="type-block a" onclick="this.classList.toggle('expanded')">
+        <div class="type-bar" style="background:linear-gradient(180deg,#3b82f6,#60a5fa)"></div>
+        <div class="type-body">
+          <h3>📄 Testamentaria</h3>
+          <p class="desc">Se forma según las disposiciones del <strong style="color:#7dd3fc">testamento</strong>. El causante puede designar herederos y determinar las cuotas de cada uno con anterioridad a su fallecimiento, ejerciendo mayor control sobre la distribución patrimonial.</p>
+          <div class="pill"><strong>Ejemplo:</strong> El testador deja ½ a su hijo y ½ a su hija.</div>
+          <div class="extra"><div class="extra-content">En esta modalidad el causante tiene mayor control sobre la distribución patrimonial. El testamento debe cumplir los requisitos de forma establecidos por la ley para ser considerado válido y ejecutable.</div></div>
+        </div>
+      </div>
+      <div class="type-block a" onclick="this.classList.toggle('expanded')">
+        <div class="type-bar" style="background:linear-gradient(180deg,#10b981,#34d399)"></div>
+        <div class="type-body">
+          <h3>⚖️ Intestada (Ab Intestato)</h3>
+          <p class="desc">Se forma cuando el causante <strong style="color:#6ee7b7">no deja testamento</strong>. En este caso, la ley determina quiénes son los herederos y en qué proporción recibirán la herencia según el orden de llamamiento legal.</p>
+          <div class="pill"><strong>Ejemplo:</strong> Sin testamento, los hijos heredan en partes iguales.</div>
+          <div class="extra"><div class="extra-content">La sucesión intestada sigue un orden de llamamiento establecido por ley: primero los hijos, luego los padres, y así sucesivamente según los grados de parentesco reconocidos.</div></div>
+        </div>
+      </div>
+      <div class="quiz-wrap a" style="margin-top:12px;">
+        <p class="quiz-q">🎯 ¿Qué tipo de comunidad se forma cuando NO hay testamento?</p>
+        <div class="quiz-opts" id="quizTipo">
+          <button class="quiz-opt" onclick="checkQuiz(this,'quizTipo',0,false,'msgTipo')">Testamentaria</button>
+          <button class="quiz-opt" onclick="checkQuiz(this,'quizTipo',1,true,'msgTipo')">Intestada (Ab Intestato)</button>
+          <button class="quiz-opt" onclick="checkQuiz(this,'quizTipo',2,false,'msgTipo')">Convencional</button>
+        </div>
+        <p class="quiz-msg" id="msgTipo"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 5 — PARTICIÓN ═══ -->
+  <div class="slide" id="s5">
+    <div class="s-header">
+      <span class="badge">⚖️ Tema 4 — Partición</span>
+      <h2>Partición de la Herencia</h2>
+    </div>
+    <div class="s-body">
+      <div class="def-box def-box-green a">
+        <span class="qmark">❝</span>
+        <p>Es el acto por el cual los herederos <strong>dividen entre sí</strong> los bienes del patrimonio hereditario según sus respectivas cuotas, logrando así la <strong>extinción definitiva</strong> de la comunidad hereditaria y quedando cada uno como titular individual de sus bienes.</p>
+      </div>
+      <p style="font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px;font-weight:600;">Tipos de Partición — Haz clic para expandir</p>
+      <div class="stepper">
+        <div class="step-row a" onclick="this.classList.toggle('expanded')">
+          <div class="step-line"><div class="step-circle">1</div><div class="step-conn"></div></div>
+          <div class="step-card"><strong>Convencional</strong><span>Los herederos se ponen de acuerdo entre sí para repartir los bienes sin intervención judicial.</span><div class="step-extra">Es el método más ágil y económico. Solo requiere un acuerdo entre las partes, frecuentemente formalizado mediante un documento notarial.</div></div>
+        </div>
+        <div class="step-row a" onclick="this.classList.toggle('expanded')">
+          <div class="step-line"><div class="step-circle">2</div><div class="step-conn"></div></div>
+          <div class="step-card"><strong>Judicial</strong><span>Se realiza ante un juez cuando los herederos no logran un acuerdo o cuando la ley lo exige.</span><div class="step-extra">El juez actúa como tercero imparcial y determina la forma en que se reparten los bienes según las cuotas establecidas por ley o testamento.</div></div>
+        </div>
+        <div class="step-row a" onclick="this.classList.toggle('expanded')">
+          <div class="step-line"><div class="step-circle">3</div></div>
+          <div class="step-card"><strong>Testamentaria</strong><span>El testador mismo dispone en el testamento cómo se deben repartir los bienes entre los herederos.</span><div class="step-extra">El causante puede indicar con detalle a qué heredero corresponde cada bien específico, minimizando así futuras disputas entre los herederos.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 6 — EJEMPLO INTERACTIVO ═══ -->
+  <div class="slide" id="s6">
+    <div class="s-header">
+      <span class="badge">📐 Ejemplo Práctico</span>
+      <h2>Ejemplo Interactivo</h2>
+    </div>
+    <div class="s-body">
+      <div class="ex-scenario a">
+        <div class="ex-avatar">👨‍👧‍👦</div>
+        <p><strong>Juan</strong> fallece y deja un apartamento valorado en <strong>$300,000</strong> y ahorros de <strong>$90,000</strong>. Sus herederos son sus 3 hijos: Pedro, María y Luis. Cada uno tiene derecho a una cuota igual.</p>
+      </div>
+      <p style="font-size:11px;color:var(--text-dim);margin-bottom:7px;">👆 Haz clic en cada elemento para destacarlo</p>
+      <div class="ex-cards a">
+        <div class="ex-card" onclick="this.classList.toggle('highlight')">
+          <div class="ei">🏠</div><div class="en">Apartamento</div><div class="ev">$300,000</div>
+        </div>
+        <div class="ex-card" onclick="this.classList.toggle('highlight')">
+          <div class="ei">🏦</div><div class="en">Ahorros</div><div class="ev">$90,000</div>
+        </div>
+        <div class="ex-card" onclick="this.classList.toggle('highlight')">
+          <div class="ei">📊</div><div class="en">Total Herencia</div><div class="ev">$390,000</div>
+        </div>
+        <div class="ex-card highlight">
+          <div class="ei">✅</div><div class="en">Cada heredero</div><div class="ev">$130,000</div>
+        </div>
+      </div>
+      <div class="calc-wrap a">
+        <p class="calc-title">🧮 Calculadora interactiva — Prueba tus propios valores</p>
+        <div class="calc-row">
+          <label>Patrimonio total ($)</label>
+          <input type="number" id="calcP" value="390000" oninput="calcH()"/>
+        </div>
+        <div class="calc-row">
+          <label>Cantidad de herederos</label>
+          <input type="number" id="calcN" value="3" min="1" oninput="calcH()"/>
+        </div>
+        <div class="calc-row">
+          <label>Cuota por heredero</label>
+          <span class="calc-res" id="calcRes">$130,000.00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 7 — RESUMEN ═══ -->
+  <div class="slide" id="s7">
+    <div class="s-header">
+      <span class="badge">📝 Resumen</span>
+      <h2>Puntos Clave</h2>
+    </div>
+    <div class="s-body">
+      <p style="font-size:11px;color:var(--text-dim);margin-bottom:10px;">👆 Haz clic en cada punto para ver detalles adicionales</p>
+      <div class="sum-list">
+        <div class="sum-item a" onclick="this.classList.toggle('expanded')">
+          <div class="sum-check">✓</div>
+          <div><p>La Comunidad Hereditaria se forma <strong style="color:#6ee7b7">automáticamente</strong> cuando fallece el causante y existen dos o más herederos.</p><div class="sum-detail">No se requiere ningún acto formal ni acuerdo previo. Es un efecto legal directo derivado de la muerte del causante.</div></div>
+        </div>
+        <div class="sum-item a" onclick="this.classList.toggle('expanded')">
+          <div class="sum-check">✓</div>
+          <div><p>El patrimonio permanece <strong style="color:#6ee7b7">indiviso</strong> hasta que se realiza la partición de la herencia.</p><div class="sum-detail">Durante ese periodo ningún heredero puede disponer individualmente de bienes específicos de la comunidad sin consentimiento colectivo.</div></div>
+        </div>
+        <div class="sum-item a" onclick="this.classList.toggle('expanded')">
+          <div class="sum-check">✓</div>
+          <div><p>Puede ser <strong style="color:#6ee7b7">testamentaria</strong> o <strong style="color:#6ee7b7">intestada</strong> según si el causante dejó o no disposiciones.</p><div class="sum-detail">La testamentaria respeta la voluntad expresada del causante, mientras que la intestada se rige por el orden legal de llamamiento establecido en el Código Civil.</div></div>
+        </div>
+        <div class="sum-item a" onclick="this.classList.toggle('expanded')">
+          <div class="sum-check">✓</div>
+          <div><p>La partición puede ser <strong style="color:#6ee7b7">convencional, judicial o testamentaria</strong>.</p><div class="sum-detail">Cada modalidad responde a circunstancias distintas: acuerdo mutuo, conflicto entre herederos, o disposición previa del causante en el testamento.</div></div>
+        </div>
+        <div class="sum-item a" onclick="this.classList.toggle('expanded')">
+          <div class="sum-check">✓</div>
+          <div><p>Una vez realizada la partición, la comunidad hereditaria se <strong style="color:#6ee7b7">extingue definitivamente</strong>.</p><div class="sum-detail">Cada heredero queda como titular individual de los bienes que le correspondieron según su cuota establecida.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 8 — CONCLUSIONES ═══ -->
+  <div class="slide" id="s8">
+    <div class="s-header">
+      <span class="badge">🎓 Conclusiones</span>
+      <h2>Conclusiones</h2>
+    </div>
+    <div class="s-body">
+      <p style="font-size:11px;color:var(--text-dim);margin-bottom:10px;">👆 Haz clic en cada conclusión para expandirla</p>
+      <div class="concl-grid">
+        <div class="concl-card a" onclick="this.classList.toggle('expanded')">
+          <div class="cc-num">01</div>
+          <p class="cc-text">La comunidad hereditaria es una figura esencial del Derecho Sucesoral venezolano.</p>
+          <div class="cc-detail">Permite organizar de manera jurídica la transmisión del patrimonio, garantizando los derechos de todos los herederos durante el período de indivisión.</div>
+        </div>
+        <div class="concl-card a" onclick="this.classList.toggle('expanded')">
+          <div class="cc-num">02</div>
+          <p class="cc-text">Su formación es automática y no depende de la voluntad de los herederos.</p>
+          <div class="cc-detail">Surge por ministerio de la ley en el instante del fallecimiento, siendo un efecto inherente a la muerte del causante cuando existen varios herederos llamados.</div>
+        </div>
+        <div class="concl-card a" onclick="this.classList.toggle('expanded')">
+          <div class="cc-num">03</div>
+          <p class="cc-text">La partición es el mecanismo clave para extinguir la comunidad hereditaria.</p>
+          <div class="cc-detail">Sin la partición, los herederos permanecen en un estado de cotitularidad indefinido que puede generar conflictos patrimoniales y disputas legales.</div>
+        </div>
+        <div class="concl-card a" onclick="this.classList.toggle('expanded')">
+          <div class="cc-num">04</div>
+          <p class="cc-text">Existe diversidad de modalidades tanto para la comunidad como para la partición.</p>
+          <div class="cc-detail">La legislación venezolana proporciona herramientas flexibles que permiten adaptarse a las circunstancias particulares de cada familia y patrimonio sucesoral.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 9 — REFERENCIAS ═══ -->
+  <div class="slide" id="s9">
+    <div class="s-header">
+      <span class="badge">📚 referencias</span>
+      <h2>referencias Bibliográficas</h2>
+    </div>
+    <div class="s-body">
+      <p style="font-size:11px;color:var(--text-dim);margin-bottom:10px;">👆 Haz clic en cada referencia para ver descripción</p>
+      <div class="bib-list">
+        <div class="bib-item a" onclick="this.classList.toggle('expanded')">
+          <div class="bib-num">1</div>
+          <div class="bib-content">
+            <p class="bib-title">Código Civil de la República Bolivariana de Venezuela</p>
+            <p class="bib-desc">Artículos 807 – 1000. Libro III, Título II: De la Sucesión.</p>
+            <div class="bib-detail">Fuente primaria que establece las normas fundamentales de la sucesión, incluyendo los derechos de los herederos, las cuotas legales y el proceso de partición hereditaria.</div>
+          </div>
+        </div>
+        <div class="bib-item a" onclick="this.classList.toggle('expanded')">
+          <div class="bib-num">2</div>
+          <div class="bib-content">
+            <p class="bib-title">Vicente Beltrán Pérez – "Derecho Civil: Sucesiones"</p>
+            <p class="bib-desc">Editorial Ley, Caracas. 2018.</p>
+            <div class="bib-detail">Obra de referencia que desarrolla exhaustivamente los conceptos de comunidad hereditaria, sus características y los mecanismos de disolución según el derecho venezolano.</div>
+          </div>
+        </div>
+        <div class="bib-item a" onclick="this.classList.toggle('expanded')">
+          <div class="bib-num">3</div>
+          <div class="bib-content">
+            <p class="bib-title">José Aníbal Zambrano Escobar – "Derecho Sucesoral"</p>
+            <p class="bib-desc">Editorial Vadell Hermanos, Valencia. 2015.</p>
+            <div class="bib-detail">Texto académico que analiza en detalle los tipos de sucesión testamentaria e intestada y sus implicaciones prácticas en el sistema legal venezolano.</div>
+          </div>
+        </div>
+        <div class="bib-item a" onclick="this.classList.toggle('expanded')">
+          <div class="bib-num">4</div>
+          <div class="bib-content">
+            <p class="bib-title">Gilberto Gurrieri – "La Partición Hereditaria"</p>
+            <p class="bib-desc">Revista de Derecho Civil, Vol. XII. 2020.</p>
+            <div class="bib-detail">Artículo académico que profundiza sobre los distintos métodos de partición y las situaciones de conflicto que pueden surgir entre herederos.</div>
+          </div>
+        </div>
+        <div class="bib-item a" onclick="this.classList.toggle('expanded')">
+          <div class="bib-num">5</div>
+          <div class="bib-content">
+            <p class="bib-title">Universidad Central de Venezuela – Material didáctico</p>
+            <p class="bib-desc">Cátedra de Derecho Civil IV – Sucesiones. 2024.</p>
+            <div class="bib-detail">Recurso educativo que proporciona resúmenes y esquemas conceptuales sobre la estructura legal de la comunidad hereditaria aplicada en Venezuela.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- NAV -->
+<div class="nav-bar">
+  <button class="nav-btn" id="btnPrev" disabled onclick="prev()">← Anterior</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn" id="btnNext" onclick="next()">Siguiente →</button>
+</div>
+</div>
+
+<script>
+let cur=0;const TOTAL=10;
+
+// Particles
+(function(){
+  const c=document.getElementById('particles');
+  for(let i=0;i<24;i++){
+    const p=document.createElement('div');p.className='particle';
+    const s=1.5+Math.random()*4;
+    p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${7+Math.random()*11}s;animation-delay:${Math.random()*9}s;`;
+    c.appendChild(p);
+  }
+})();
+
+// Dots
+(function(){
+  const d=document.getElementById('dots');
+  for(let i=0;i<TOTAL;i++){
+    const b=document.createElement('button');b.className='dot'+(i===0?' active':'');
+    b.onclick=()=>goTo(i);d.appendChild(b);
+  }
+})();
+
+// Nav
+function goTo(i){
+  if(i<0||i>=TOTAL||i===cur)return;
+  document.getElementById('s'+cur).classList.remove('active');
+  cur=i;
+  const s=document.getElementById('s'+cur);
+  s.classList.add('active');
+  s.querySelectorAll('.a').forEach((el,idx)=>{
+    el.classList.remove('v');
+    setTimeout(()=>el.classList.add('v'),60+idx*90);
+  });
+  updateNav();
+}
+function prev(){goTo(cur-1);}
+function next(){goTo(cur+1);}
+function updateNav(){
+  document.getElementById('counter').textContent=(cur+1)+' / '+TOTAL;
+  document.getElementById('btnPrev').disabled=(cur===0);
+  document.getElementById('btnNext').disabled=(cur===TOTAL-1);
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===cur));
+}
+
+// Keyboard
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next();}
+  if(e.key==='ArrowLeft'){e.preventDefault();prev();}
+});
+
+// Cards
+function toggleCard(el){
+  el.classList.toggle('expanded');
+  el.querySelector('.toggle-hint').textContent=el.classList.contains('expanded')?'▲ Menos':'▼ Ver más';
+}
+
+// Quiz
+function checkQuiz(btn,groupId,idx,correct,msgId){
+  const group=document.getElementById(groupId);
+  const btns=group.querySelectorAll('.quiz-opt');
+  btns.forEach(b=>b.disabled=true);
+  btn.classList.add(correct?'correct':'wrong');
+  if(!correct){
+    // find correct answer (always index 0 for quizDef, 1 for others)
+    const correctIdx = groupId==='quizDef' ? 0 : 1;
+    btns[correctIdx].classList.add('correct');
+  }
+  document.getElementById(msgId).textContent=correct?'✅ ¡Correcto! Muy bien.':'❌ No es correcto. La respuesta correcta está resaltada en verde.';
+  document.getElementById(msgId).style.color=correct?'#6ee7b7':'#fca5a5';
+}
+
+// Calculator
+function calcH(){
+  const p=parseFloat(document.getElementById('calcP').value)||0;
+  let n=parseInt(document.getElementById('calcN').value)||1;
+  if(n<1)n=1;
+  document.getElementById('calcRes').textContent='$'+(p/n).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
+// Init first slide
+document.querySelectorAll('#s0 .a').forEach((el,i)=>{setTimeout(()=>el.classList.add('v'),100+i*110);});
+</script>
+</body>
+</html>
